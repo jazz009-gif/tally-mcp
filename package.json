@@ -1,0 +1,46 @@
+{
+  "name": "tally-mcp",
+  "version": "0.1.0",
+  "description": "Tally Prime MCP server + agent skills: talk to your accounts in natural language (ledgers, GST, vouchers)",
+  "type": "module",
+  "main": "dist/server.js",
+  "bin": {
+    "tally-mcp": "dist/server.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsc --watch"
+  },
+  "keywords": [
+    "tally",
+    "tally-prime",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "accounting",
+    "gst",
+    "india",
+    "claude",
+    "agent-skills"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "fast-xml-parser": "^4.4.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "typescript": "^5.5.4"
+  }
+}

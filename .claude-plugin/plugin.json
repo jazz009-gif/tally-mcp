@@ -1,0 +1,11 @@
+{
+  "name": "tally-mcp",
+  "version": "0.1.0",
+  "description": "Talk to Tally Prime in plain language - MCP server + agent skills for Indian accounting (ledgers, GST, vouchers)",
+  "author": {
+    "name": "jazz009-gif"
+  },
+  "license": "MIT",
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills"
+}
