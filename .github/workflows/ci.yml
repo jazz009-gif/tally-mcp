@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build (TypeScript)
+        run: npm run build
+
+      - name: Smoke test (server starts)
+        run: |
+          node dist/server.js < /dev/null > /dev/null 2> smoke.log || true
+          grep -q "tally-mcp: running on stdio" smoke.log && echo "server starts OK"
