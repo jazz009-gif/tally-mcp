@@ -2,21 +2,21 @@
 
 **Talk to Tally Prime in plain language.** An open-source MCP server + agent skills that let Claude Code, Codex, Cursor (or any MCP client) query ledgers, reconcile GST, and create vouchers directly in **Tally Prime** — India's most-used accounting software.
 
-> अब टैली से बात करो — लिखने की ज़रूरत नहीं।
+> Now you just talk to Tally — no typing required.
 
+[![CI](https://github.com/jazz009-gif/tally-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/jazz009-gif/tally-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform: Tally Prime](https://img.shields.io/badge/Platform-Tally%20Prime%202.x-teal)](https://www.tallysolutions.com/)
-[![Made for India](https://img.shields.io/badge/Made%20for-India-orange)]()
 
 ---
 
 ## Why this exists
 
-Every Indian SME, CA and accountant uses Tally. Its XML API is powerful but ancient — nothing modern talks to it. Meanwhile businesses waste hours daily on things an AI agent can do in seconds:
+Every Indian SME, CA and accountant uses Tally. Its XML API is powerful but ancient — nothing modern talks to it. Meanwhile businesses waste hours every day on things an AI agent can do in seconds:
 
-- *"Marg Traders ka outstanding kitna hai?"* — instead of opening 5 reports
-- *"GST check kar is month ka, rate mismatch toh nahi?"* — instead of manual reconciliation
-- *"Ye invoice daal de"* — instead of typing a voucher entry by hand
+- *"What's the outstanding on Marg Traders?"* — instead of opening 5 reports
+- *"Check this month's GST — any rate mismatches?"* — instead of manual reconciliation
+- *"Post this invoice"* — instead of typing a voucher entry by hand
 
 There is **no serious open-source project** filling this gap. This repo is that gap, closed.
 
@@ -64,9 +64,9 @@ Open Tally → `F1` (Help/Settings) → **Connectivity → Client/Server configu
 
 ```
 > tally_test_connection
-> "Sundance Traders ka closing balance bata"
-> "Is quarter ka GST summary nikal, rate-wise"
-> "Ye sales voucher daal: Rajesh Enterprises, ₹11,800 @18% GST, Delhi"
+> "What is Sundance Traders' closing balance?"
+> "Show this quarter's GST summary, rate-wise"
+> "Post this sales voucher: Rajesh Enterprises, ₹11,800 @18% GST, Delhi"
 ```
 
 ## MCP Tools
@@ -86,7 +86,7 @@ Open Tally → `F1` (Help/Settings) → **Connectivity → Client/Server configu
 
 | Skill | When the agent uses it |
 |---|---|
-| `tally-ledger-query` | "Kitna baki hai us party ka?" — natural-language account lookups |
+| `tally-ledger-query` | "How much does that party owe us?" — natural-language account lookups |
 | `tally-gst-reconcile` | Month-end GST checks: rate mismatches, missing HSN, RCM entries |
 | `tally-invoice-entry` | Turns invoice text/PDF details into a balanced Tally voucher |
 | `tally-daily-reports` | Morning digest: sales, receipts, cash & bank position |
@@ -99,9 +99,19 @@ Open Tally → `F1` (Help/Settings) → **Connectivity → Client/Server configu
 
 > Ledger names in vouchers must match your Tally chart of accounts exactly — the skills handle the matching for you.
 
+## Examples & docs
+
+| Doc | What's inside |
+|---|---|
+| [`examples/demo-scenarios.md`](examples/demo-scenarios.md) | 4 copy-paste demo prompts with expected tool calls — also the base for the video demo |
+| [`examples/claude-code-setup.md`](examples/claude-code-setup.md) | Full setup walkthrough + troubleshooting table |
+| [`examples/sample-requests.md`](examples/sample-requests.md) | Raw `curl` XML cookbook — no MCP client needed |
+| [`docs/PRO.md`](docs/PRO.md) | Open-core monetization plan (Pro modules, pricing) |
+| [`CHANGELOG.md`](CHANGELOG.md) / [`CONTRIBUTING.md`](CONTRIBUTING.md) / [`SECURITY.md`](SECURITY.md) | History, how to contribute, security policy |
+
 ## Go-to-market / Pro
 
-The core is MIT-licensed and always will be. We monetize the **pro layer** — see [`docs/PRO.md`](docs/PRO.md) for the full open-core plan (TDS, e-invoice IRP, bank reconciliation, WhatsApp digests, multi-company dashboards).
+The core is MIT-licensed and always will be. We monetize the **pro layer** — see [`docs/PRO.md`](docs/PRO.md) for the full plan (TDS, e-invoice IRP, bank reconciliation, WhatsApp digests, multi-company dashboards).
 
 ## Roadmap
 
@@ -113,7 +123,7 @@ The core is MIT-licensed and always will be. We monetize the **pro layer** — s
 
 ## Contributing
 
-PRs welcome — especially real-world Tally XML payloads from different Tally versions and company setups. Open an issue with the request/response pair (redact company data).
+PRs welcome — especially real-world Tally XML payloads from different Tally versions and company setups. Open an issue with the **Tally XML payload** template (redact company data). See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## License
 
